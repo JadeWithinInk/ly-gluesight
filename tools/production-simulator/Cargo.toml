@@ -11,4 +11,4 @@ serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "pnm", "bmp", "tiff"] }
 
 [dev-dependencies]
-ly-plc = { git = "https://github.com/liangyuR/ly-plc.git", rev = "fe6c2105209ba87d6b4abfe58a1fe0dad290f6e0", version = "0.4.0" }
+ly-plc = { git = "https://github.com/JadeWithinInk/ly-plc.git", rev = "fe6c2105209ba87d6b4abfe58a1fe0dad290f6e0", version = "0.4.0" }

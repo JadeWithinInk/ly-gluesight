@@ -43,7 +43,7 @@ function Remove-VendorCacheDirectory([string]$Path, [string]$CacheRoot) {
 
 function Restore-VendorRuntime([string]$CacheRoot = (Join-Path $PSScriptRoot '../src-tauri/target/dependency-cache/vendor')) {
     $config = Get-RuntimeConfiguration
-    if ($config.repository -cne 'liangyuR/ly-gluesight' -or $config.tag -cnotmatch '^deps-win-x64-v\d+$' -or
+    if ($config.repository -cne 'JadeWithinInk/ly-gluesight' -or $config.tag -cnotmatch '^deps-win-x64-v\d+$' -or
         $config.asset -cnotmatch '^gluesight-vendor-runtime-win-x64-v\d+\.zip$') { throw '厂商依赖必须来自显式版本化的本仓库 Release。' }
     $cacheRoot = [IO.Path]::GetFullPath($CacheRoot)
     $allowed = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../src-tauri/target')).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar

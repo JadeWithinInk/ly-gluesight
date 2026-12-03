@@ -42,8 +42,8 @@ function withFixture(change, callback) {
     writeFileSync(join(directory, 'src-tauri', 'tauri.windows.conf.json'), JSON.stringify(fixture.windows));
     writeFileSync(join(directory, '.node-version'), '24.15.0\n');
     writeFileSync(join(directory, 'rust-toolchain.toml'), '[toolchain]\nchannel = "1.99.0"\n');
-    writeFileSync(join(directory, 'src-tauri', 'Cargo.toml'), `[package]\nname = "gluesight"\nversion = "${fixture.rustVersion}"\n\n[dependencies]\nlyflow-client = { git = "https://github.com/liangyuR/lyFlow", rev = "fixed-revision" }\n`);
-    writeFileSync(join(directory, 'src-tauri', 'Cargo.lock'), `version = 4\n\n[[package]]\nname = "gluesight"\nversion = "${fixture.lockVersion}"\ndependencies = ["lyflow-client"]\n\n[[package]]\nname = "lyflow-client"\nversion = "1.1.0"\nsource = "git+https://github.com/liangyuR/lyFlow?rev=fixed-revision#fixed-revision"\n`);
+    writeFileSync(join(directory, 'src-tauri', 'Cargo.toml'), `[package]\nname = "gluesight"\nversion = "${fixture.rustVersion}"\n\n[dependencies]\nlyflow-client = { git = "https://github.com/JadeWithinInk/lyFlow", rev = "fixed-revision" }\n`);
+    writeFileSync(join(directory, 'src-tauri', 'Cargo.lock'), `version = 4\n\n[[package]]\nname = "gluesight"\nversion = "${fixture.lockVersion}"\ndependencies = ["lyflow-client"]\n\n[[package]]\nname = "lyflow-client"\nversion = "1.1.0"\nsource = "git+https://github.com/JadeWithinInk/lyFlow?rev=fixed-revision#fixed-revision"\n`);
     return callback(directory);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 }
@@ -176,16 +176,16 @@ test('release manifest records the packaged lyFlow version, timings and cache ou
       assert.equal(result.status, 0, result.stderr);
     }
     mkdirSync(join(directory, 'packaging'));
-    writeFileSync(join(directory, 'packaging/runtime.json'), JSON.stringify({ repository: 'example/repository', tag: 'vendor-v2', asset: 'vendor-v2.zip', bundleVersion: 2, mvsVersion: '4.8.1.2', lyflow: { repository: 'liangyuR/lyFlow', series: '1.1' } }));
+    writeFileSync(join(directory, 'packaging/runtime.json'), JSON.stringify({ repository: 'example/repository', tag: 'vendor-v2', asset: 'vendor-v2.zip', bundleVersion: 2, mvsVersion: '4.8.1.2', lyflow: { repository: 'JadeWithinInk/lyFlow', series: '1.1' } }));
     const runtimeManifest = join(directory, 'runtime/manifest.json');
     mkdirSync(join(directory, 'runtime'));
-    writeFileSync(runtimeManifest, JSON.stringify({ lyflow: { repository: 'liangyuR/lyFlow', series: '1.1', version: '1.1.3', abiVersion: '1.1.0', clientTag: 'v1.1.3', operators: [] } }));
+    writeFileSync(runtimeManifest, JSON.stringify({ lyflow: { repository: 'JadeWithinInk/lyFlow', series: '1.1', version: '1.1.3', abiVersion: '1.1.0', clientTag: 'v1.1.3', operators: [] } }));
     writeFileSync(join(directory, 'timings.txt'), 'runtime=1.250\nrust=2.500\n');
     const outputPath = join(directory, 'reports/release-manifest.json');
     const result = spawnSync('pwsh', ['-NoProfile', '-File', releaseManifest, '-ProjectRoot', directory, '-OutputPath', outputPath, '-RuntimeManifestPath', runtimeManifest, '-TimingPath', join(directory, 'timings.txt'), '-CacheStatusJson', '{"enabled":true,"lyflow":"true"}', '-Status', 'success'], { encoding: 'utf8', env, cwd: directory });
     assert.equal(result.status, 0, result.stderr);
     const manifest = JSON.parse(readFileSync(outputPath, 'utf8'));
-    assert.deepEqual(manifest.lyflow, { repository: 'liangyuR/lyFlow', series: '1.1', version: '1.1.3', abiVersion: '1.1.0', clientTag: 'v1.1.3' });
+    assert.deepEqual(manifest.lyflow, { repository: 'JadeWithinInk/lyFlow', series: '1.1', version: '1.1.3', abiVersion: '1.1.0', clientTag: 'v1.1.3' });
     assert.deepEqual(manifest.stageSeconds, { runtime: 1.25, rust: 2.5 });
     assert.equal(manifest.caches.lyflow, 'true');
     assert.equal(manifest.application.version, '0.1.0');
