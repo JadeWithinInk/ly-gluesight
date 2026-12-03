@@ -2,14 +2,14 @@
 
 ## 来源
 
-- 唯一来源是公开仓库 `liangyuR/lyFlow` 的 GitHub Release，资产名 `lyflow-runtime-win-x64-v<版本>.zip`。解压后的根目录即运行库目录（`lyflow_core.dll`、依赖 DLL、VC++ CRT、`lyflow-runtime.json`、`licenses/`）。
+- 唯一来源是公开仓库 `JadeWithinInk/lyFlow` 的 GitHub Release，资产名 `lyflow-runtime-win-x64-v<版本>.zip`。解压后的根目录即运行库目录（`lyflow_core.dll`、依赖 DLL、VC++ CRT、`lyflow-runtime.json`、`licenses/`）。
 - 下载不需要凭证：查询优先用已登录的 `gh api`，未安装或未登录时改用匿名 GitHub API；资产走公开下载地址。
 
 ## 系列锁定
 
-- `packaging/runtime.json` 的 `lyflow` 段只写仓库与系列：`{ "repository": "liangyuR/lyFlow", "series": "2.0" }`。带其他字段（如旧的 NuGet 源、包 ID、最低版本）的配置直接拒绝。
+- `packaging/runtime.json` 的 `lyflow` 段只写仓库与系列：`{ "repository": "JadeWithinInk/lyFlow", "series": "2.0" }`。带其他字段（如旧的 NuGet 源、包 ID、最低版本）的配置直接拒绝。
 - 恢复时取该系列最新的正式 Release：排除 draft 与 prerelease，tag 必须是 `v主.次.补丁` 且属于该系列，必须带上述资产，补丁号按数值取最大。
-- `src-tauri/Cargo.toml` 的 `lyflow-client` 必须是唯一一条 `{ git = "https://github.com/liangyuR/lyFlow.git", tag = "vX.Y.Z" }`，tag 属于同一系列，不允许 `rev` 或 `branch`。Cargo.lock 里的提交记录由 Cargo 维护，不另作校验。
+- `src-tauri/Cargo.toml` 的 `lyflow-client` 必须是唯一一条 `{ git = "https://github.com/JadeWithinInk/lyFlow.git", tag = "vX.Y.Z" }`，tag 属于同一系列，不允许 `rev` 或 `branch`。Cargo.lock 里的提交记录由 Cargo 维护，不另作校验。
 - 不锁定内容哈希，也不把 Git 提交写进本仓库的锁定或校验。
 
 ## 校验项
@@ -82,7 +82,7 @@ pnpm deps:lyflow:local -Clear   # 清除用户级配置
 | 参数 | 行为 |
 | --- | --- |
 | `-LyFlowRuntime <目录>` | 为本次进程设置 `GLUESIGHT_LYFLOW_RUNTIME=<目录>`，debug 构建优先读取，不落盘。 |
-| `-LyFlowSource <lyFlow 仓库根>` | 先 `cargo update -p lyflow-client` 把锁切到本地源码，再通过 `tauri dev -- --config 'patch."https://github.com/liangyuR/lyFlow.git".lyflow-client.path=...'` 让 Cargo 使用 `<源>/crates/lyflow-client`。 |
+| `-LyFlowSource <lyFlow 仓库根>` | 先 `cargo update -p lyflow-client` 把锁切到本地源码，再通过 `tauri dev -- --config 'patch."https://github.com/JadeWithinInk/lyFlow.git".lyflow-client.path=...'` 让 Cargo 使用 `<源>/crates/lyflow-client`。 |
 
 ```powershell
 pnpm dev:joint -LyFlowRuntime C:\work\lyFlow\out\runtime -LyFlowSource C:\work\lyFlow

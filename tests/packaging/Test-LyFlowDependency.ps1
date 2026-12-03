@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '../../scripts/LyFlow-Dependency.ps1')
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "../../src-tauri/target/lyflow-dependency-test-$([guid]::NewGuid().ToString('N'))"))
-$repository = 'liangyuR/lyFlow'
+$repository = 'JadeWithinInk/lyFlow'
 $required = @('glue.taught_path', 'glue.bead_width')
 $config = [pscustomobject]@{
     schemaVersion = 2; architecture = 'x64'

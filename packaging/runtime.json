@@ -1,5 +1,5 @@
 {
-  "repository": "liangyuR/ly-gluesight",
+  "repository": "JadeWithinInk/ly-gluesight",
   "schemaVersion": 2,
   "tag": "deps-win-x64-v3",
   "asset": "gluesight-vendor-runtime-win-x64-v3.zip",
@@ -7,7 +7,7 @@
   "architecture": "x64",
   "mvsVersion": "4.8.2.2",
   "lyflow": {
-    "repository": "liangyuR/lyFlow",
+    "repository": "JadeWithinInk/lyFlow",
     "series": "2.0"
   },
   "requiredOperators": ["io.load_image", "image.board_calib", "image.load_calib", "glue.response", "glue.polyline", "glue.fan_scan", "glue.track_path", "glue.lateral_runs", "glue.part_edges", "glue.color_model", "glue.color_map", "glue.color_fan", "glue.color_track", "image.color_caliper", "glue.merge_color_runs", "glue.mix_model", "glue.mix_map", "glue.mix_regions"],
